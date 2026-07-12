@@ -5,6 +5,8 @@ description = "A terminal-based image and video upscaling tool"
 readme = "README.md"
 requires-python = ">=3.11"
 dependencies = [
+    "ncnn>=1.0.20260526",
+    "numpy>=2.0.0",
     "rich>=14.0.0",
     "spandrel>=0.4.1",
     "typer>=0.16.0",
@@ -32,3 +34,6 @@ torchvision = [
 dev = [
     "pytest>=8.4.1",
 ]
+
+[tool.pytest.ini_options]
+pythonpath = ["src"]

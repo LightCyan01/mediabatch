@@ -57,7 +57,7 @@ def get_model():
     root = tk.Tk()
     root.withdraw()
     
-    model = askopenfilename(title="Select Pytorch Model")
+    model = askopenfilename(title="Select Model")
     
     root.destroy()
     return model

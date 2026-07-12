@@ -12,7 +12,7 @@ def cli_main():
     parser.add_argument("--batch", action="store_true", help="Perform batch upscale operation")
     parser.add_argument("--input", help="Path to the input file or directory", default="input")
     parser.add_argument("--output", help="Path to the output directory", required=False)
-    parser.add_argument("--model", help="Name of the model", required=True)
+    parser.add_argument("--model", help="PyTorch model or NCNN .param file", required=True)
     
     args = parser.parse_args()
     model_path = resolve_model_path(args.model)
@@ -30,15 +30,25 @@ def cli_main():
             batch_video_upscale(model=model_path, input=args.input)
 
 
-def resolve_model_path(model_arg, model_dir="models", extension=".pth"):
-    if os.path.isfile(model_arg):
-        return model_arg
-    if not model_arg.endswith(extension):
-        model_arg += extension
-    model_path = os.path.join(model_dir, model_arg)
-    if not os.path.exists(model_path):
-        raise FileNotFoundError(f"Model file '{model_path}' does not exist.")
-    return model_path
+def resolve_model_path(model_arg, model_dir="models"):
+    model_path = Path(model_arg)
+    candidates = (
+        [model_path]
+        if model_path.suffix
+        else [model_path.with_suffix(ext) for ext in (".pth", ".param")]
+    )
+
+    for candidate in candidates:
+        for path in (candidate, Path(model_dir) / candidate):
+            if path.is_file():
+                bin_path = path.with_suffix(".bin")
+                if path.suffix.lower() == ".param" and not bin_path.is_file():
+                    raise FileNotFoundError(
+                        f"NCNN weights file '{bin_path}' does not exist."
+                    )
+                return str(path)
+
+    raise FileNotFoundError(f"Model '{model_arg}' does not exist.")
 
 def resolve_input_path(input, input_dir="input"):
     if os.path.isfile(input):
