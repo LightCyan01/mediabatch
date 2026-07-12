@@ -56,8 +56,9 @@ def get_video_fps(video_path: Path):
 def get_model():
     root = tk.Tk()
     root.withdraw()
+    root.attributes('-topmost', True)
     
-    model = askopenfilename(title="Select Model")
+    model = askopenfilename(parent=root, title="Select Model")
     
     root.destroy()
     return model

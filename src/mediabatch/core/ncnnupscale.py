@@ -48,4 +48,4 @@ class NcnnUpscale:
         if output.ndim != 3 or output.shape[0] != 3:
             raise ValueError(f"Expected 3-channel NCNN output, got shape {output.shape}.")
         output = np.clip(output.transpose(1, 2, 0) * 255, 0, 255).round()
-        return Image.fromarray(output.astype(np.uint8), "RGB")
+        return Image.fromarray(output.astype(np.uint8))
