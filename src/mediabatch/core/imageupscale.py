@@ -10,7 +10,7 @@ class ImageUpscale(BaseUpscaler):
         model_path = Path(model_path)
         self._ncnn = (
             NcnnUpscale(model_path)
-            if model_path.suffix.lower() == ".param"
+            if model_path.suffix.lower() in (".param", ".bin")
             else None
         )
 

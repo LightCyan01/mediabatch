@@ -15,6 +15,6 @@ def test_runs_single_input_output_ncnn_model(tmp_path):
     image = Image.new("RGB", (2, 1))
     image.putdata([(10, 20, 30), (40, 50, 60)])
 
-    output = NcnnUpscale(param_path).run(image)
-
-    assert np.array_equal(np.asarray(output), np.asarray(image))
+    for model_path in (param_path, param_path.with_suffix(".bin")):
+        output = NcnnUpscale(model_path).run(image)
+        assert np.array_equal(np.asarray(output), np.asarray(image))
