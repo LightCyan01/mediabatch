@@ -194,8 +194,6 @@ The tool expects and creates these directories:
 - Support for popular architectures (ESRGAN, Real-ESRGAN, SwinIR, HAT, etc.)
 - See [Spandrel's supported architectures](https://github.com/chaiNNer-org/spandrel#supported-architectures) for complete list
 
-For NCNN, "single output" means the graph produces one final image tensor. Internal branches are supported, but models that also expose masks, confidence values, or feature tensors are not currently supported.
-
 ## Troubleshooting
 
 ### Common Issues
