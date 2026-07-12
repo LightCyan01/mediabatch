@@ -6,8 +6,11 @@ from PIL import Image
 
 
 class NcnnUpscale:
-    def __init__(self, param_path: Path):
-        bin_path = param_path.with_suffix(".bin")
+    def __init__(self, model_path: Path):
+        param_path = model_path.with_suffix(".param")
+        bin_path = model_path.with_suffix(".bin")
+        if not param_path.is_file():
+            raise FileNotFoundError(f"NCNN graph file '{param_path}' does not exist.")
         if not bin_path.is_file():
             raise FileNotFoundError(f"NCNN weights file '{bin_path}' does not exist.")
 
