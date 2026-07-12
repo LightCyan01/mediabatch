@@ -163,6 +163,9 @@ The CLI accepts both full paths and filenames for models:
 
 # Adds .pth extension automatically
 --model "2x_ESRGAN"  # becomes "models/2x_ESRGAN.pth"
+
+# NCNN graph; the matching .bin file must be beside it
+--model "models/4x_RealESRGAN.param"
 ```
 
 ### Directory Structure
@@ -187,8 +190,11 @@ The tool expects and creates these directories:
 
 - All models supported by [Spandrel](https://github.com/chaiNNer-org/spandrel)
 - PyTorch formats (.pth, .pt, .safetensors)
+- Single-input, single-output RGB NCNN models (.param + .bin)
 - Support for popular architectures (ESRGAN, Real-ESRGAN, SwinIR, HAT, etc.)
 - See [Spandrel's supported architectures](https://github.com/chaiNNer-org/spandrel#supported-architectures) for complete list
+
+For NCNN, "single output" means the graph produces one final image tensor. Internal branches are supported, but models that also expose masks, confidence values, or feature tensors are not currently supported.
 
 ## Troubleshooting
 
@@ -206,7 +212,8 @@ The tool expects and creates these directories:
 
 **"Model loading failed"**
 
-- Ensure model file is compatible with Spandrel
+- Ensure the model is compatible with Spandrel or is a supported NCNN model
+- For NCNN, keep the matching `.param` and `.bin` files together
 - Check model file integrity
 - Verify file permissions
 
@@ -228,10 +235,10 @@ The tool expects and creates these directories:
 - [x] Cross-platform compatibility
 - [x] CLI Arguments: Command-line interface without TUI for automation
 - [x] Progress Bars: Real-time progress indication for long operations
+- [x] NCNN .param/.bin model loading on CPU
 
 ### 🚧 Planned Features
 
-- [ ] **NCNN Architecture Support**: Add support for NCNN models
 - [ ] **Configuration System**: Settings persistence and customization
 
 ## Contributing

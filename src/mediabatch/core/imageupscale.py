@@ -1,18 +1,24 @@
 from mediabatch.core.baseupscaler import BaseUpscaler
+from mediabatch.core.ncnnupscale import NcnnUpscale
 from mediabatch.utils.utils import convert_to_rgb, save_image, get_device, load_images
+from pathlib import Path
 from tqdm import tqdm
 import torch
 
 class ImageUpscale(BaseUpscaler):
     def __init__(self, model_path):
-        #load model
-        upscaler = BaseUpscaler.load_from_file(model_path)
-        
-        #initialize parent class with loaded model
-        super().__init__(upscaler._model)
-        
-        self._device = get_device()
-        self.model = self._model.to(self._device).eval()
+        model_path = Path(model_path)
+        self._ncnn = (
+            NcnnUpscale(model_path)
+            if model_path.suffix.lower() == ".param"
+            else None
+        )
+
+        if self._ncnn is None:
+            upscaler = BaseUpscaler.load_from_file(model_path)
+            super().__init__(upscaler._model)
+            self._device = get_device()
+            self.model = self._model.to(self._device).eval()
         
     def run(self, image_tensor: torch.Tensor):
         with torch.no_grad():
@@ -22,14 +28,11 @@ class ImageUpscale(BaseUpscaler):
         #load and convert image to RGB
         image = convert_to_rgb(image_path)
         
-        #convert to tensor
-        image_tensor = self.pil_to_tensor(image)
-        
-        #run through model
-        result = self.run(image_tensor)
-        
-        #convert to PIL
-        output_image = self.tensor_to_pil(result)
+        if self._ncnn:
+            output_image = self._ncnn.run(image)
+        else:
+            image_tensor = self.pil_to_tensor(image)
+            output_image = self.tensor_to_pil(self.run(image_tensor))
         
         #save image
         if output_dir:
@@ -58,4 +61,3 @@ class ImageUpscale(BaseUpscaler):
     
         
         
-    

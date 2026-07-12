@@ -28,9 +28,9 @@ def main_menu():
     print("Mediabatch - Image and Video Upscaling Tool")
     device = get_device()
     if device.type == 'cuda':
-        print(f"Using GPU: {torch.cuda.get_device_name()}\n")
+        print(f"PyTorch GPU: {torch.cuda.get_device_name()}\n")
     else:
-        print("Using CPU\n")
+        print("PyTorch device: CPU\n")
     return questionary.select(
         "▶ Main menu", choices=[
             "Image Upscale", "Video Upscale", "Settings", "Quit"],
@@ -53,7 +53,7 @@ def video_upscale_option():
     
 def single_image_upscale():
     console.clear()
-    print("Select Pytorch Model")
+    print("Select Model")
     model_path_str = get_model()
     if not model_path_str:
         print("No model file selected.")
@@ -74,7 +74,7 @@ def single_image_upscale():
         
 def batch_image_upscale():
     console.clear()
-    print("Select Pytorch Model")
+    print("Select Model")
     model_path_str = get_model()
     if not model_path_str:
         print("No model file selected.")
@@ -87,7 +87,7 @@ def batch_image_upscale():
 
 def single_video_upscale():
     console.clear()
-    print("Select Pytorch Model")
+    print("Select Model")
     model_path_str = get_model()
     if not model_path_str:
         print("No model file selected.")
@@ -106,7 +106,7 @@ def single_video_upscale():
 
 def batch_video_upscale():
     console.clear()
-    print("Select Pytorch Model")
+    print("Select Model")
     model_path_str = get_model()
     if not model_path_str:
         print("No model file selected.")
